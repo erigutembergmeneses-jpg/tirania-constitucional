@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Tirania Constitucional | Erigutemberg Meneses</title>
-    <meta name="description" content="Complemento digital do livro A Tirania Constitucional: Como a legalidade pode enfraquecer a democracia. Manual executivo, modelo teórico, IPI, SAPED e materiais complementares.">
+    <meta name="description" content="Complemento digital do livro A Tirania Constitucional: manual executivo, modelo teórico, IPI, SAPED, Capítulo 9 e Apêndices A, B e C.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -15,7 +15,6 @@
             --navy-mid: #1f3759;
             --gold: #d4a64a;
             --gold-light: #ecc678;
-            --gold-soft: rgba(212, 166, 74, 0.15);
             --bg-light: #f8f7f4;
             --bg-card: #ffffff;
             --text-dark: #1e293b;
@@ -28,7 +27,6 @@
             --radius: 12px;
             --shadow: 0 10px 30px rgba(16, 31, 53, 0.08);
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body {
@@ -41,299 +39,174 @@
 
         /* NAVBAR */
         .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            position: sticky; top: 0; z-index: 1000;
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
-            padding: 0.9rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            padding: 0.85rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.5rem;
         }
         .brand {
             font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--navy-dark);
-            text-decoration: none;
-            letter-spacing: -0.01em;
+            font-weight: 700; font-size: 1.25rem;
+            color: var(--navy-dark); text-decoration: none;
         }
         .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-            flex-wrap: wrap;
+            display: flex; gap: 1.15rem; list-style: none; flex-wrap: wrap;
         }
         .nav-links a {
-            text-decoration: none;
-            color: #334155;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-            padding: 0.25rem 0;
-            border-bottom: 2px solid transparent;
+            text-decoration: none; color: #334155;
+            font-size: 0.86rem; font-weight: 500;
+            transition: color 0.2s; padding: 0.2rem 0;
+            border-bottom: 2px solid transparent; cursor: pointer;
         }
         .nav-links a:hover, .nav-links a.active {
-            color: var(--navy);
-            border-bottom-color: var(--gold);
+            color: var(--navy); border-bottom-color: var(--gold);
         }
         .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--navy);
-            cursor: pointer;
+            display: none; background: none; border: none;
+            font-size: 1.5rem; color: var(--navy); cursor: pointer;
         }
 
         /* HERO */
         .hero {
             background: radial-gradient(circle at 50% 0%, #263f66 0%, #172b47 55%, #101f35 100%);
-            color: #fff;
-            text-align: center;
-            padding: 4.5rem 1.5rem 4rem;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: #fff; text-align: center;
+            padding: 4.2rem 1.5rem 3.8rem;
+            position: relative; overflow: hidden;
         }
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: -120px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 900px;
-            height: 450px;
-            background: radial-gradient(ellipse, rgba(212, 166, 74, 0.12) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
+        .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
         .badge {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            border: 1px solid rgba(212, 166, 74, 0.45);
-            background: rgba(212, 166, 74, 0.08);
-            padding: 0.4rem 1rem;
-            border-radius: 999px;
-            margin-bottom: 1.4rem;
+            display: inline-block; font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--gold-light); border: 1px solid rgba(212,166,74,0.45);
+            background: rgba(212,166,74,0.08);
+            padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 1.3rem;
         }
         .hero h1 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
+            font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+            font-weight: 700; line-height: 1.1; margin-bottom: 1rem;
         }
-        .hero h1 span {
-            color: var(--gold);
-        }
+        .hero h1 span { color: var(--gold); }
         .hero-subtitle {
-            font-size: clamp(1rem, 1.8vw, 1.2rem);
-            color: #cbd5e1;
-            max-width: 720px;
-            margin: 0 auto 1rem;
+            font-size: clamp(1rem, 1.8vw, 1.18rem);
+            color: #cbd5e1; max-width: 720px; margin: 0 auto 0.9rem;
             font-weight: 300;
         }
         .hero-author {
-            color: var(--gold-light);
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            letter-spacing: 0.02em;
+            color: var(--gold-light); font-size: 0.95rem;
+            font-weight: 500; margin-bottom: 1.8rem;
         }
 
         /* AUDIO CARD */
         .audio-card {
             background: rgba(15, 29, 50, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 1rem 1.25rem;
-            max-width: 480px;
-            margin: 0 auto 2rem;
-            text-align: left;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 14px; padding: 1rem 1.25rem;
+            max-width: 480px; margin: 0 auto 1.8rem;
+            text-align: left; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
         }
         .audio-card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--gold-light);
-            margin-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--gold-light); margin-bottom: 0.6rem;
         }
-        .audio-card audio {
-            width: 100%;
-            height: 38px;
-            border-radius: 8px;
-        }
+        .audio-card audio { width: 100%; height: 38px; border-radius: 8px; }
         .audio-fallback {
-            margin-top: 0.5rem;
-            font-size: 0.78rem;
-            color: #94a3b8;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
+            margin-top: 0.5rem; font-size: 0.78rem; color: #94a3b8;
+            display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
         }
         .btn-mini {
-            background: rgba(212, 166, 74, 0.18);
-            color: var(--gold-light);
-            border: 1px solid rgba(212, 166, 74, 0.4);
-            border-radius: 6px;
-            padding: 0.25rem 0.6rem;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s;
+            background: rgba(212,166,74,0.18); color: var(--gold-light);
+            border: 1px solid rgba(212,166,74,0.4); border-radius: 6px;
+            padding: 0.25rem 0.6rem; font-size: 0.75rem; cursor: pointer;
         }
-        .btn-mini:hover {
-            background: rgba(212, 166, 74, 0.3);
-        }
+        .btn-mini:hover { background: rgba(212,166,74,0.3); }
 
         /* HERO BUTTONS */
         .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 0.75rem; margin-bottom: 0.75rem;
         }
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.35rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.72rem 1.3rem; border-radius: 8px;
+            font-size: 0.88rem; font-weight: 600;
+            text-decoration: none; cursor: pointer;
+            transition: all 0.2s; border: 1px solid transparent;
             font-family: inherit;
         }
-        .btn-gold {
-            background: var(--gold);
-            color: #101f35;
-        }
-        .btn-gold:hover {
-            background: var(--gold-light);
-            transform: translateY(-1px);
-        }
+        .btn-gold { background: var(--gold); color: #101f35; }
+        .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
         .btn-outline-dark {
-            background: rgba(15, 29, 50, 0.55);
-            color: #e2e8f0;
+            background: rgba(15,29,50,0.55); color: #e2e8f0;
             border-color: rgba(255,255,255,0.22);
         }
-        .btn-outline-dark:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.4);
-        }
-        .btn-white {
-            background: #ffffff;
-            color: var(--navy-dark);
-        }
-        .btn-white:hover {
-            background: #f1f5f9;
-            transform: translateY(-1px);
-        }
-        .btn-sm {
-            padding: 0.55rem 1rem;
-            font-size: 0.82rem;
-        }
+        .btn-outline-dark:hover { background: rgba(255,255,255,0.1); }
+        .btn-white { background: #fff; color: var(--navy-dark); }
+        .btn-white:hover { background: #f1f5f9; }
+        .btn-sm { padding: 0.52rem 0.95rem; font-size: 0.8rem; }
 
-        /* SECTIONS */
-        section {
-            padding: 4rem 1.5rem;
-            max-width: 1150px;
-            margin: 0 auto;
+        /* SECTIONS & ROUTER VIEWS */
+        section, .view-section {
+            padding: 3.8rem 1.5rem;
+            max-width: 1150px; margin: 0 auto;
         }
         .section-alt {
-            background: #ffffff;
-            max-width: 100%;
+            background: #fff; max-width: 100%;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
-        .section-alt > .inner {
-            max-width: 1150px;
-            margin: 0 auto;
-        }
+        .section-alt > .inner { max-width: 1150px; margin: 0 auto; }
         .section-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--gold);
-            margin-bottom: 0.5rem;
+            font-size: 0.74rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.14em;
+            color: var(--gold); margin-bottom: 0.45rem;
         }
         .section-title {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(1.7rem, 3vw, 2.4rem);
-            color: var(--navy-dark);
-            margin-bottom: 1.25rem;
-            line-height: 1.2;
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            color: var(--navy-dark); margin-bottom: 1.2rem; line-height: 1.2;
         }
         .lead {
-            font-size: 1.05rem;
-            color: #334155;
-            max-width: 820px;
-            margin-bottom: 2rem;
+            font-size: 1.03rem; color: #334155;
+            max-width: 840px; margin-bottom: 1.8rem;
         }
 
+        /* VIEW SWITCHING (ZERO 404) */
+        .page-view { display: none; animation: fadeIn 0.25s ease; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .breadcrumb {
+            background: #eef2f7; border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem; font-size: 0.84rem; color: var(--navy-mid);
+        }
+        .breadcrumb-inner {
+            max-width: 1150px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .breadcrumb a { color: var(--navy); font-weight: 600; text-decoration: none; cursor: pointer; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
         /* GRIDS & CARDS */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-        }
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-        }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
         .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.45rem;
             box-shadow: var(--shadow);
         }
         .card h3 {
             font-family: 'Playfair Display', Georgia, serif;
-            color: var(--navy-dark);
-            font-size: 1.25rem;
-            margin-bottom: 0.6rem;
+            color: var(--navy-dark); font-size: 1.2rem; margin-bottom: 0.55rem;
         }
-        .card p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
+        .card p { font-size: 0.91rem; color: var(--text-muted); }
         .card-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-            margin-bottom: 0.75rem;
+            display: inline-block; font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 0.2rem 0.55rem; border-radius: 4px; margin-bottom: 0.7rem;
         }
         .tag-demonstrado { background: #dcfce7; color: #166534; }
         .tag-interpretacao { background: #e0f2fe; color: #075985; }
@@ -344,136 +217,60 @@
         /* QUOTE */
         .quote-box {
             background: linear-gradient(135deg, #172b47 0%, #101f35 100%);
-            color: #fff;
-            border-radius: var(--radius);
-            padding: 2rem;
-            margin: 2rem 0;
-            position: relative;
+            color: #fff; border-radius: var(--radius);
+            padding: 1.8rem; margin: 1.8rem 0;
             border-left: 4px solid var(--gold);
         }
         .quote-box p {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.15rem;
-            font-style: italic;
-            color: #f1f5f9;
-            margin-bottom: 0.75rem;
+            font-size: 1.12rem; font-style: italic; color: #f1f5f9; margin-bottom: 0.7rem;
         }
-        .quote-box cite {
-            font-size: 0.85rem;
-            color: var(--gold-light);
-            font-style: normal;
-        }
+        .quote-box cite { font-size: 0.84rem; color: var(--gold-light); font-style: normal; }
 
-        /* TOOLS: IPI CALCULATOR */
+        /* TOOLS: IPI */
         .tool-panel {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.75rem;
-            box-shadow: var(--shadow);
-            margin-bottom: 1.5rem;
+            background: #fff; border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.7rem;
+            box-shadow: var(--shadow); margin-bottom: 1.5rem;
         }
-        .preset-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
+        .preset-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
         .preset-btn {
-            background: #f1f5f9;
-            border: 1px solid var(--border);
-            color: var(--navy-dark);
-            padding: 0.45rem 0.85rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
+            background: #f1f5f9; border: 1px solid var(--border);
+            color: var(--navy-dark); padding: 0.42rem 0.82rem;
+            border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
         }
-        .preset-btn:hover {
-            background: var(--navy);
-            color: #fff;
-            border-color: var(--navy);
-        }
+        .preset-btn:hover { background: var(--navy); color: #fff; }
         .dimension-row {
-            display: grid;
-            grid-template-columns: 1fr 2fr 60px;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px dashed var(--border);
+            display: grid; grid-template-columns: 1fr 2fr 60px;
+            align-items: center; gap: 1rem; margin-bottom: 0.95rem;
+            padding-bottom: 0.7rem; border-bottom: 1px dashed var(--border);
         }
         .dimension-row:last-child { border-bottom: none; }
-        .dim-label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--navy-dark);
-        }
-        .dim-weight {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--navy);
-            cursor: pointer;
-        }
+        .dim-label { font-size: 0.86rem; font-weight: 600; color: var(--navy-dark); }
+        .dim-weight { display: block; font-size: 0.74rem; font-weight: 400; color: var(--text-muted); }
+        input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
         .dim-val {
-            text-align: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--navy);
-            background: #f1f5f9;
-            padding: 0.25rem;
-            border-radius: 6px;
+            text-align: center; font-weight: 700; font-size: 0.88rem;
+            color: var(--navy); background: #f1f5f9; padding: 0.25rem; border-radius: 6px;
         }
         .result-box {
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 1.5rem;
-            align-items: center;
+            margin-top: 1.4rem; padding: 1.4rem; border-radius: var(--radius);
+            background: #f8fafc; border: 1px solid var(--border);
+            display: grid; grid-template-columns: 170px 1fr; gap: 1.4rem; align-items: center;
         }
         .score-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            border: 8px solid var(--navy);
-            background: #fff;
+            width: 135px; height: 135px; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 0 auto; border: 8px solid var(--navy); background: #fff;
         }
         .score-number {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 2.4rem;
-            font-weight: 700;
-            line-height: 1;
-            color: var(--navy-dark);
+            font-size: 2.2rem; font-weight: 700; color: var(--navy-dark);
         }
-        .score-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-        }
+        .score-label { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
         .saped-badge {
-            display: inline-block;
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
+            display: inline-block; padding: 0.32rem 0.85rem;
+            border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.45rem;
         }
         .status-verde { background: #dcfce7; color: #166534; }
         .status-amarelo { background: #fef9c3; color: #854d0e; }
@@ -481,203 +278,107 @@
         .status-vermelho { background: #fee2e2; color: #991b1b; }
 
         /* TABS */
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
-        }
+        .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; }
         .tab-btn {
-            background: none;
-            border: 1px solid transparent;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
+            background: none; border: 1px solid transparent; padding: 0.45rem 0.95rem;
+            border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
         }
-        .tab-btn.active {
-            background: var(--navy);
-            color: #fff;
-        }
+        .tab-btn.active { background: var(--navy); color: #fff; }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        /* ACCORDION (SUMÁRIO) */
-        .accordion-item {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 0.75rem;
-            background: #fff;
-            overflow: hidden;
-        }
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.86rem; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 0.75rem 0.9rem; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; color: var(--navy-dark); font-weight: 700; }
+
+        /* ACCORDION */
+        .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.7rem; background: #fff; overflow: hidden; }
         .accordion-header {
-            width: 100%;
-            text-align: left;
-            background: #fff;
-            border: none;
-            padding: 1rem 1.25rem;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--navy-dark);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            width: 100%; text-align: left; background: #fff; border: none;
+            padding: 0.95rem 1.2rem; font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem; font-weight: 600; color: var(--navy-dark); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
         }
-        .accordion-header:hover { background: #f8fafc; }
-        .accordion-body {
-            display: none;
-            padding: 0 1.25rem 1.25rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+        .accordion-body { display: none; padding: 0 1.2rem 1.2rem; border-top: 1px solid var(--border); font-size: 0.89rem; color: var(--text-muted); }
         .accordion-body.open { display: block; }
-        .chapter-list {
-            list-style: none;
-            margin-top: 0.75rem;
-        }
-        .chapter-list li {
-            padding: 0.4rem 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
+        .chapter-list { list-style: none; margin-top: 0.7rem; }
+        .chapter-list li { padding: 0.4rem 0; border-bottom: 1px dashed #e2e8f0; }
         .chapter-list li:last-child { border-bottom: none; }
 
-        /* MATERIALS LINKS */
-        .link-list {
-            list-style: none;
-            display: grid;
-            gap: 0.75rem;
+        /* LINK LIST */
+        .link-list { list-style: none; display: grid; gap: 0.7rem; }
+        .link-list a, .link-list button.link-btn {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.85rem 1.1rem; background: #fff; border: 1px solid var(--border);
+            border-radius: 10px; text-decoration: none; color: var(--navy-dark);
+            font-weight: 500; font-size: 0.88rem; transition: all 0.2s;
+            width: 100%; text-align: left; cursor: pointer; font-family: inherit;
         }
-        .link-list a {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.9rem 1.15rem;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-decoration: none;
-            color: var(--navy-dark);
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-        .link-list a:hover {
-            border-color: var(--gold);
-            box-shadow: 0 4px 12px rgba(212,166,74,0.15);
+        .link-list a:hover, .link-list button.link-btn:hover {
+            border-color: var(--gold); box-shadow: 0 4px 12px rgba(212,166,74,0.15);
             transform: translateY(-1px);
         }
         .link-arrow { color: var(--gold); font-weight: 700; }
 
         /* MODAL */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(16, 31, 53, 0.7);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            padding: 1rem;
+            position: fixed; inset: 0; background: rgba(16,31,53,0.7);
+            backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 1rem;
         }
         .modal-overlay.open { display: flex; }
         .modal {
-            background: #fff;
-            border-radius: var(--radius);
-            max-width: 600px;
-            width: 100%;
-            padding: 1.75rem;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-            position: relative;
+            background: #fff; border-radius: var(--radius); max-width: 600px; width: 100%;
+            padding: 1.7rem; box-shadow: 0 25px 60px rgba(0,0,0,0.3); position: relative;
         }
-        .modal h3 {
-            font-family: 'Playfair Display', Georgia, serif;
-            color: var(--navy-dark);
-            margin-bottom: 0.75rem;
-        }
+        .modal h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--navy-dark); margin-bottom: 0.7rem; }
         .modal pre {
-            background: #f1f5f9;
-            padding: 1rem;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            white-space: pre-wrap;
-            word-break: break-word;
-            margin: 0.75rem 0;
-            border: 1px solid var(--border);
-            color: #1e293b;
+            background: #f1f5f9; padding: 1rem; border-radius: 8px;
+            font-size: 0.82rem; white-space: pre-wrap; word-break: break-word;
+            margin: 0.7rem 0; border: 1px solid var(--border); color: #1e293b;
         }
         .modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            cursor: pointer;
-            color: var(--text-muted);
+            position: absolute; top: 0.9rem; right: 0.9rem;
+            background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted);
         }
 
         /* FOOTER */
         footer {
-            background: var(--navy-dark);
-            color: #cbd5e1;
-            padding: 3rem 1.5rem 2rem;
-            font-size: 0.85rem;
+            background: var(--navy-dark); color: #cbd5e1;
+            padding: 2.8rem 1.5rem 1.8rem; font-size: 0.84rem;
         }
         .footer-inner {
-            max-width: 1150px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-            padding-bottom: 2rem;
+            max-width: 1150px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.8rem; padding-bottom: 1.8rem;
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
         .footer-inner h4 {
-            color: var(--gold-light);
-            font-family: 'Playfair Display', Georgia, serif;
-            margin-bottom: 0.6rem;
-            font-size: 1.05rem;
+            color: var(--gold-light); font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 0.55rem; font-size: 1rem;
         }
         .footer-bottom {
-            max-width: 1150px;
-            margin: 1.5rem auto 0;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 0.8rem;
+            max-width: 1150px; margin: 1.4rem auto 0;
+            text-align: center; color: #94a3b8; font-size: 0.78rem;
         }
 
         @media (max-width: 768px) {
             .navbar { padding: 0.75rem 1rem; }
             .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #fff;
-                flex-direction: column;
-                padding: 1rem 1.5rem;
-                border-bottom: 1px solid var(--border);
-                gap: 0.75rem;
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: #fff; flex-direction: column; padding: 1rem 1.5rem;
+                border-bottom: 1px solid var(--border); gap: 0.7rem;
             }
             .nav-links.open { display: flex; }
             .menu-toggle { display: block; }
-            .dimension-row {
-                grid-template-columns: 1fr;
-                gap: 0.35rem;
-            }
-            .result-box {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
+            .dimension-row { grid-template-columns: 1fr; gap: 0.3rem; }
+            .result-box { grid-template-columns: 1fr; text-align: center; }
+        }
+        @media print {
+            .navbar, .hero-actions, .audio-card, footer, .breadcrumb, .btn { display: none !important; }
+            .page-view { display: block !important; }
+            body { background: #fff; }
         }
     </style>
 </head>
@@ -685,20 +386,21 @@
 
     <!-- NAVBAR -->
     <nav class="navbar">
-        <a href="#" class="brand">A Tirania Constitucional</a>
+        <a href="#inicio" class="brand" onclick="navegar('inicio')">A Tirania Constitucional</a>
         <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
         <ul class="nav-links">
-            <li><a href="#a-obra">A Obra</a></li>
-            <li><a href="#modelo-teorico">Modelo Teórico</a></li>
-            <li><a href="#ferramentas">Ferramentas</a></li>
-            <li><a href="#materiais">Materiais</a></li>
-            <li><a href="#biblioteca">Biblioteca</a></li>
-            <li><a href="#autor">Sobre o Autor</a></li>
+            <li><a onclick="navegar('inicio')" data-view="inicio">A Obra</a></li>
+            <li><a onclick="navegar('modelo')" data-view="modelo">Modelo Teórico</a></li>
+            <li><a onclick="navegar('ferramentas')" data-view="ferramentas">Ferramentas (IPI/SAPED)</a></li>
+            <li><a onclick="navegar('capitulo9')" data-view="capitulo9">Capítulo 9</a></li>
+            <li><a onclick="navegar('apendices')" data-view="apendices">Apêndices A–C</a></li>
+            <li><a onclick="navegar('biblioteca')" data-view="biblioteca">Biblioteca</a></li>
+            <li><a onclick="navegar('materiais')" data-view="materiais">Materiais</a></li>
         </ul>
     </nav>
 
-    <!-- HERO -->
-    <header class="hero">
+    <!-- HERO FIXO (SEMPRE VISÍVEL NO TOPO DA EXPERIÊNCIA) -->
+    <header class="hero" id="topo-hero">
         <div class="hero-inner">
             <div class="badge">OBRA DE REFERÊNCIA · DIREITO CONSTITUCIONAL · 2026</div>
             <h1>A Tirania <span>Constitucional</span></h1>
@@ -712,75 +414,99 @@
                 </div>
                 <audio id="author-audio" controls preload="metadata">
                     <source src="mensagem-autor.mp3" type="audio/mpeg">
-                    Seu navegador não suporta o elemento de áudio.
+                    Seu navegador não suporta áudio HTML5.
                 </audio>
                 <div class="audio-fallback">
-                    <span>Áudio oficial (10:01) ou leitura sintetizada</span>
+                    <span>Áudio oficial (10:01) ou leitura por voz</span>
                     <button class="btn-mini" onclick="falarMensagemAutor()">▶ Ouvir por voz</button>
                 </div>
             </div>
 
             <!-- BUTTONS -->
             <div class="hero-actions">
-                <a href="#a-obra" class="btn btn-gold">Conheça a Obra</a>
-                <a href="#modelo-teorico" class="btn btn-outline-dark">Explore o Modelo</a>
+                <button class="btn btn-gold" onclick="navegar('inicio')">Conheça a Obra</button>
+                <button class="btn btn-outline-dark" onclick="navegar('modelo')">Explore o Modelo</button>
             </div>
             <div class="hero-actions">
-                <a href="manual-executivo.pdf" download class="btn btn-white btn-sm">📄 Baixar Manual Executivo (PDF)</a>
+                <button class="btn btn-white btn-sm" onclick="baixarManual()">📄 Baixar / Imprimir Manual (PDF)</button>
                 <button class="btn btn-outline-dark btn-sm" onclick="abrirCitacao('abnt')">❝ Citar ABNT</button>
                 <button class="btn btn-outline-dark btn-sm" onclick="abrirCitacao('apa')">❝ Citar APA</button>
             </div>
         </div>
     </header>
 
-    <!-- SOBRE A OBRA -->
-    <section id="a-obra">
-        <div class="section-label">SOBRE A OBRA</div>
-        <h2 class="section-title">A Democracia Contra Si Mesma</h2>
-        <p class="lead">
-            A obra investiga como a legalidade pode ser mobilizada para enfraquecer a democracia. Em vez de rupturas abruptas, a erosão democrática ocorre por dentro das instituições: emendas constitucionais, decretos, medidas provisórias, captura do Judiciário e manipulação eleitoral dentro da lei.
-        </p>
-
-        <div class="quote-box">
-            <p>“A vitória eleitoral, por expressiva que seja, não constitui autorização para o arbítrio. Nenhuma maioria é senhora da Constituição, nenhuma liderança pode apropriar-se do Estado, e nenhum governante tem o direito de converter os direitos fundamentais em concessões pessoais.”</p>
-            <cite>— Celso de Mello, ex-ministro do Supremo Tribunal Federal (Conjur, 9 out. 2026)</cite>
+    <!-- BARRA DE LOCALIZAÇÃO / RETORNO RÁPIDO -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-inner">
+            <span id="breadcrumb-atual">Você está em: <strong>A Obra (Visão Geral)</strong></span>
+            <span>
+                <a onclick="navegar('inicio')">Início</a> ·
+                <a onclick="navegar('capitulo9')">Cap. 9 (IPI)</a> ·
+                <a onclick="navegar('apendices')">Apêndices A–C</a>
+            </span>
         </div>
+    </div>
 
-        <div class="grid-2" style="margin-top: 2rem;">
-            <div class="card">
-                <span class="card-tag tag-demonstrado">Estrutura da Obra</span>
-                <h3>Quatro Partes, 14 Capítulos</h3>
-                <p><strong>Parte I:</strong> A Anatomia da Tirania Constitucional (concentração do poder, Constituição como arma, Judiciário capturado, legalidade autoritária).</p>
-                <p style="margin-top:0.5rem;"><strong>Parte II:</strong> O Novo Institucionalismo como Pedra Angular (legitimidade de origem e exercício, instituições fiduciárias, não-dominação).</p>
-                <p style="margin-top:0.5rem;"><strong>Parte III:</strong> Diagnóstico e Resistência (tríade populista, IPI, SAPED, desobediência civil como último recurso).</p>
-                <p style="margin-top:0.5rem;"><strong>Parte IV:</strong> Propostas Normativas e Agenda de Pesquisa (blindagem institucional, Cláusula Pétrea Invisível, QCA, Process-Tracing e Big Data).</p>
-            </div>
-            <div class="card">
-                <span class="card-tag tag-interpretacao">Metodologia</span>
-                <h3>O Estatuto das Conclusões</h3>
-                <p>Para preservar a coerência entre evidências e conclusões, cada afirmação é classificada em cinco níveis explícitos:</p>
-                <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.88rem; color:#334155; line-height:1.8;">
-                    <li><strong>1. Resultado demonstrado</strong> — evidência documental/empírica.</li>
-                    <li><strong>2. Interpretação do autor</strong> — conclusão argumentativa aberta ao debate.</li>
-                    <li><strong>3. Hipótese</strong> — plausibilidade que requer testes adicionais.</li>
-                    <li><strong>4. Proposta normativa</strong> — recomendação institucional.</li>
-                    <li><strong>5. Simulação ilustrativa</strong> — modelos IPI e SAPED.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+    <!-- =========================================================
+         VIEW 1: INÍCIO / SOBRE A OBRA
+    ========================================================== -->
+    <div id="view-inicio" class="page-view active">
+        <section>
+            <div class="section-label">SOBRE A OBRA</div>
+            <h2 class="section-title">A Democracia Contra Si Mesma</h2>
+            <p class="lead">
+                A obra investiga como a legalidade pode ser mobilizada para enfraquecer a democracia. Em vez de rupturas abruptas, a erosão democrática ocorre por dentro das instituições: emendas constitucionais, decretos, medidas provisórias, captura do Judiciário e manipulação eleitoral dentro da lei.
+            </p>
 
-    <!-- MODELO TEÓRICO -->
-    <div class="section-alt">
-        <section id="modelo-teorico">
+            <div class="quote-box">
+                <p>“A vitória eleitoral, por expressiva que seja, não constitui autorização para o arbítrio. Nenhuma maioria é senhora da Constituição, nenhuma liderança pode apropriar-se do Estado, e nenhum governante tem o direito de converter os direitos fundamentais em concessões pessoais.”</p>
+                <cite>— Celso de Mello, ex-ministro do Supremo Tribunal Federal (Conjur, 9 out. 2026)</cite>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.8rem;">
+                <div class="card">
+                    <span class="card-tag tag-demonstrado">Estrutura da Obra</span>
+                    <h3>Quatro Partes, 14 Capítulos</h3>
+                    <p><strong>Parte I:</strong> A Anatomia da Tirania Constitucional.</p>
+                    <p style="margin-top:0.4rem;"><strong>Parte II:</strong> O Novo Institucionalismo como Pedra Angular.</p>
+                    <p style="margin-top:0.4rem;"><strong>Parte III:</strong> Diagnóstico e Resistência (IPI, SAPED, desobediência civil).</p>
+                    <p style="margin-top:0.4rem;"><strong>Parte IV:</strong> Propostas Normativas e Agenda de Pesquisa.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag tag-interpretacao">Metodologia</span>
+                    <h3>O Estatuto das Conclusões</h3>
+                    <p>Cada afirmação é classificada em cinco níveis explícitos:</p>
+                    <ul style="margin-top:0.6rem; padding-left:1.1rem; font-size:0.87rem; color:#334155; line-height:1.75;">
+                        <li><strong>1. Resultado demonstrado</strong> — evidência documental/empírica.</li>
+                        <li><strong>2. Interpretação do autor</strong> — conclusão argumentativa.</li>
+                        <li><strong>3. Hipótese</strong> — requer testes adicionais.</li>
+                        <li><strong>4. Proposta normativa</strong> — recomendação institucional.</li>
+                        <li><strong>5. Simulação ilustrativa</strong> — modelos IPI e SAPED.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top:1.8rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button class="btn btn-gold" onclick="navegar('ferramentas')">Abrir Vitrine IPI & SAPED</button>
+                <button class="btn btn-outline-dark" style="color:var(--navy-dark); border-color:var(--border); background:#fff;" onclick="navegar('capitulo9')">Ler Capítulo 9 (Monitoramento)</button>
+                <button class="btn btn-outline-dark" style="color:var(--navy-dark); border-color:var(--border); background:#fff;" onclick="navegar('apendices')">Ver Apêndices A, B e C</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: MODELO TEÓRICO
+    ========================================================== -->
+    <div id="view-modelo" class="page-view">
+        <section>
             <div class="section-label">ARCABOUÇO ANALÍTICO</div>
             <h2 class="section-title">Modelo Teórico</h2>
-            <p class="lead">A obra articula quatro pilares conceituais para distinguir reformas legítimas de subversão ilegítima da ordem constitucional.</p>
+            <p class="lead">Quatro pilares conceituais para distinguir reformas legítimas de subversão ilegítima da ordem constitucional.</p>
 
-            <div class="grid-4">
+            <div class="grid-2">
                 <div class="card">
-                    <span class="card-tag tag-interpretacao">Capítulos 5</span>
-                    <h3>Legitimidade Bicameral</h3>
+                    <span class="card-tag tag-interpretacao">Capítulo 5</span>
+                    <h3>Legitimidade Bicameral (Origem e Exercício)</h3>
                     <p><strong>Origem:</strong> eleições livres e justas. <strong>Exercício:</strong> preservação das instituições e dos direitos fundamentais ao longo do mandato. A maioria eleitoral não confere cheque em branco.</p>
                 </div>
                 <div class="card">
@@ -790,241 +516,418 @@
                 </div>
                 <div class="card">
                     <span class="card-tag tag-interpretacao">Capítulo 7</span>
-                    <h3>Não-Dominação</h3>
-                    <p>Inspirado em Pettit e Skinner: liberdade como ausência de dominação arbitrária. Instituições devem ser desenhadas para impedir captura governamental e preservar autonomia cidadã.</p>
+                    <h3>Não-Dominação Institucional</h3>
+                    <p>Inspirado em Pettit e Skinner: liberdade como ausência de dominação arbitrária. Instituições devem impedir captura governamental e preservar autonomia cidadã.</p>
                 </div>
                 <div class="card">
                     <span class="card-tag tag-normativa">Capítulo 13</span>
                     <h3>Cláusula Pétrea Invisível</h3>
-                    <p>Proposta de proteção do núcleo essencial democrático contra esvaziamento material, mesmo diante de emendas formalmente válidas, sem congelar a Constituição.</p>
-                </div>
-            </div>
-
-            <div class="grid-2" style="margin-top: 1.5rem;">
-                <div class="card">
-                    <span class="card-tag tag-demonstrado">Capítulo 8</span>
-                    <h3>A Tríade Populista e a Nova Tirania</h3>
-                    <p>Anti-institucionalismo, personalismo e majoritarianismo atuam em conjunto com desinformação, neurobots e retórica do “povo puro contra as elites corruptas”.</p>
-                </div>
-                <div class="card">
-                    <span class="card-tag tag-hipotese">Capítulo 12</span>
-                    <h3>Blindagem Institucional</h3>
-                    <p>Mandato fixo e consenso para o Judiciário, fortalecimento do Legislativo com override limitado, reforma política participativa e educação cívica contra a desinformação.</p>
+                    <p>Proteção do núcleo essencial democrático contra esvaziamento material, mesmo diante de emendas formalmente válidas, sem congelar a Constituição.</p>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- FERRAMENTAS -->
-    <section id="ferramentas">
-        <div class="section-label">FERRAMENTAS INTERATIVAS · SIMULAÇÕES ILUSTRATIVAS</div>
-        <h2 class="section-title">IPI e SAPED</h2>
-        <p class="lead">Ajuste os cinco indicadores abaixo para simular o <strong>Índice de Preservação Institucional (IPI)</strong> e visualizar o protocolo do <strong>Sistema de Alerta Precoce para Erosão Democrática (SAPED)</strong>. Os pesos são hipóteses de trabalho.</p>
+    <!-- =========================================================
+         VIEW 3: FERRAMENTAS (VITRINE IPI & SAPED - INTERATIVO)
+    ========================================================== -->
+    <div id="view-ferramentas" class="page-view">
+        <section>
+            <div class="section-label">VITRINE IPI & SAPED · SIMULAÇÃO ILUSTRATIVA</div>
+            <h2 class="section-title">Índice de Preservação Institucional (IPI)</h2>
+            <p class="lead">Ajuste os cinco indicadores abaixo para simular o <strong>IPI</strong> e visualizar o protocolo do <strong>SAPED (Sistema de Alerta Precoce para Erosão Democrática)</strong>. Os pesos são hipóteses de trabalho.</p>
 
-        <div class="tool-panel">
-            <div class="preset-bar">
-                <span style="font-size:0.8rem; color:var(--text-muted); align-self:center; margin-right:0.25rem;">Cenários ilustrativos:</span>
-                <button class="preset-btn" onclick="aplicarPreset(78, 82, 70, 75, 74)">Brasil 2016–2022</button>
-                <button class="preset-btn" onclick="aplicarPreset(58, 65, 60, 52, 68)">EUA 2024</button>
-                <button class="preset-btn" onclick="aplicarPreset(72, 88, 76, 78, 82)">Polônia 2023–2026</button>
-                <button class="preset-btn" onclick="aplicarPreset(85, 90, 85, 88, 85)">Cenário Robusto</button>
-            </div>
-
-            <div class="dimension-row">
-                <label class="dim-label" for="dim1">Independência Judicial <span class="dim-weight">Peso: 25%</span></label>
-                <input type="range" id="dim1" min="0" max="100" value="70" oninput="calcularIPI()">
-                <div class="dim-val" id="val-dim1">70</div>
-            </div>
-            <div class="dimension-row">
-                <label class="dim-label" for="dim2">Integridade Eleitoral <span class="dim-weight">Peso: 25%</span></label>
-                <input type="range" id="dim2" min="0" max="100" value="70" oninput="calcularIPI()">
-                <div class="dim-val" id="val-dim2">70</div>
-            </div>
-            <div class="dimension-row">
-                <label class="dim-label" for="dim3">Autonomia Legislativa <span class="dim-weight">Peso: 20%</span></label>
-                <input type="range" id="dim3" min="0" max="100" value="65" oninput="calcularIPI()">
-                <div class="dim-val" id="val-dim3">65</div>
-            </div>
-            <div class="dimension-row">
-                <label class="dim-label" for="dim4">Liberdade de Informação <span class="dim-weight">Peso: 15%</span></label>
-                <input type="range" id="dim4" min="0" max="100" value="65" oninput="calcularIPI()">
-                <div class="dim-val" id="val-dim4">65</div>
-            </div>
-            <div class="dimension-row">
-                <label class="dim-label" for="dim5">Vitalidade da Sociedade Civil <span class="dim-weight">Peso: 15%</span></label>
-                <input type="range" id="dim5" min="0" max="100" value="70" oninput="calcularIPI()">
-                <div class="dim-val" id="val-dim5">70</div>
-            </div>
-
-            <div class="result-box">
-                <div class="score-circle" id="score-circle">
-                    <div class="score-number" id="ipi-score">68.3</div>
-                    <div class="score-label">IPI / 100</div>
+            <div class="tool-panel">
+                <div class="preset-bar">
+                    <span style="font-size:0.8rem; color:var(--text-muted); align-self:center; margin-right:0.25rem;">Cenários ilustrativos:</span>
+                    <button class="preset-btn" onclick="aplicarPreset(78, 82, 70, 75, 74)">Brasil 2016–2022</button>
+                    <button class="preset-btn" onclick="aplicarPreset(58, 65, 60, 52, 68)">EUA 2024</button>
+                    <button class="preset-btn" onclick="aplicarPreset(72, 88, 76, 78, 82)">Polônia 2023–2026</button>
+                    <button class="preset-btn" onclick="aplicarPreset(85, 90, 85, 88, 85)">Cenário Robusto</button>
                 </div>
-                <div>
-                    <div class="saped-badge status-amarelo" id="saped-badge">🟡 Alerta Preventivo</div>
-                    <p id="saped-desc" style="font-size:0.92rem; color:#334155; margin-bottom:0.75rem;">
-                        Sinais incipientes de erosão institucional. Recomenda-se ativação do observatório cívico e monitoramento reforçado do controle de constitucionalidade.
-                    </p>
-                    <p style="font-size:0.78rem; color:var(--text-muted);">
-                        <strong>Fórmula:</strong> IPI = Σ (wᵢ × Dᵢ), com Dᵢ ∈ [0,100] e Σwᵢ = 1. Simulação ilustrativa sem validação definitiva.
-                    </p>
+
+                <div class="dimension-row">
+                    <label class="dim-label" for="dim1">Independência Judicial <span class="dim-weight">Peso: 25%</span></label>
+                    <input type="range" id="dim1" min="0" max="100" value="70" oninput="calcularIPI()">
+                    <div class="dim-val" id="val-dim1">70</div>
                 </div>
-            </div>
-        </div>
-
-        <!-- ESTUDOS COMPARADOS -->
-        <div class="tool-panel">
-            <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Estudos Comparados e Process-Tracing</h3>
-            <div class="tabs">
-                <button class="tab-btn active" onclick="abrirAba(event, 'caso-brasil')">Brasil (2016–2022)</button>
-                <button class="tab-btn" onclick="abrirAba(event, 'caso-eua')">EUA (2024)</button>
-                <button class="tab-btn" onclick="abrirAba(event, 'caso-polonia')">Polônia (2023–2026)</button>
-                <button class="tab-btn" onclick="abrirAba(event, 'caso-india-alemanha')">Índia e Alemanha</button>
-            </div>
-            <div id="caso-brasil" class="tab-content active">
-                <p style="font-size:0.92rem; color:#334155;">Aplicação demonstrativa do IPI e do SAPED ao período 2016–2022, examinando tensões entre Executivo, Legislativo e Judiciário, uso de medidas provisórias, decretos e desinformação eleitoral. <em>(Hipótese em teste / aplicação ilustrativa).</em></p>
-            </div>
-            <div id="caso-eua" class="tab-content">
-                <p style="font-size:0.92rem; color:#334155;">Análise da convergência entre maioria eleitoral, pressão sobre a independência judicial e reconfiguração de freios institucionais após 2024. <em>(Interpretação do autor).</em></p>
-            </div>
-            <div id="caso-polonia" class="tab-content">
-                <p style="font-size:0.92rem; color:#334155;">Estudo da reversão parcial (2023–2026): o que funcionou (mobilização cívica, contrapesos institucionais e eleitorais) e o que falhou, com lições para o Brasil. <em>(Resultado demonstrado / interpretação).</em></p>
-            </div>
-            <div id="caso-india-alemanha" class="tab-content">
-                <p style="font-size:0.92rem; color:#334155;">Experiências comparadas de proteção do núcleo essencial: jurisprudência básica alemã e defesa constitucional indiana contra emendas destrutivas. <em>(Interpretação comparada).</em></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- MATERIAIS -->
-    <div class="section-alt">
-        <section id="materiais">
-            <div class="section-label">ECOSSISTEMA DIGITAL</div>
-            <h2 class="section-title">Materiais Complementares</h2>
-            <p class="lead">Repositórios, registros acadêmicos e apêndices vinculados à obra, conforme a Nota de Transparência e Preservação Digital.</p>
-
-            <div class="grid-2">
-                <div>
-                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Documentos e Registros</h3>
-                    <ul class="link-list">
-                        <li><a href="manual-executivo.pdf" download><span>📄 Manual Executivo e Resumo Acadêmico (PDF)</span><span class="link-arrow">↓</span></a></li>
-                        <li><a href="https://erigutembergmeneses-jpg.github.io/tirania-constitucional-ipisaped/" target="_blank" rel="noopener"><span>🌐 Vitrine IPI & SAPED (GitHub Pages)</span><span class="link-arrow">↗</span></a></li>
-                        <li><a href="https://erigutembergmeneses-jpg.github.io/caps9-tirania-constitucional/" target="_blank" rel="noopener"><span>📊 Capítulo 9 — Monitoramento e IPI Interativo</span><span class="link-arrow">↗</span></a></li>
-                        <li><a href="https://doi.org/10.5281/zenodo.23648281" target="_blank" rel="noopener"><span>📚 Registro Acadêmico Imutável — Zenodo (DOI)</span><span class="link-arrow">↗</span></a></li>
-                        <li><a href="https://web.archive.org/web/20261025181742/https://erigutembergmeneses-jpg.github.io/tirania-constitucional-manual-/" target="_blank" rel="noopener"><span>🕰️ Snapshot Histórico — Internet Archive</span><span class="link-arrow">↗</span></a></li>
-                    </ul>
+                <div class="dimension-row">
+                    <label class="dim-label" for="dim2">Integridade Eleitoral <span class="dim-weight">Peso: 25%</span></label>
+                    <input type="range" id="dim2" min="0" max="100" value="70" oninput="calcularIPI()">
+                    <div class="dim-val" id="val-dim2">70</div>
                 </div>
-                <div>
-                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Apêndices da Obra</h3>
-                    <div class="card" style="margin-bottom:0.75rem;">
-                        <strong>Apêndice A</strong> — Modelos de Proteção do Núcleo Essencial.
+                <div class="dimension-row">
+                    <label class="dim-label" for="dim3">Autonomia Legislativa <span class="dim-weight">Peso: 20%</span></label>
+                    <input type="range" id="dim3" min="0" max="100" value="65" oninput="calcularIPI()">
+                    <div class="dim-val" id="val-dim3">65</div>
+                </div>
+                <div class="dimension-row">
+                    <label class="dim-label" for="dim4">Liberdade de Informação <span class="dim-weight">Peso: 15%</span></label>
+                    <input type="range" id="dim4" min="0" max="100" value="65" oninput="calcularIPI()">
+                    <div class="dim-val" id="val-dim4">65</div>
+                </div>
+                <div class="dimension-row">
+                    <label class="dim-label" for="dim5">Vitalidade da Sociedade Civil <span class="dim-weight">Peso: 15%</span></label>
+                    <input type="range" id="dim5" min="0" max="100" value="70" oninput="calcularIPI()">
+                    <div class="dim-val" id="val-dim5">70</div>
+                </div>
+
+                <div class="result-box">
+                    <div class="score-circle" id="score-circle">
+                        <div class="score-number" id="ipi-score">68.3</div>
+                        <div class="score-label">IPI / 100</div>
                     </div>
-                    <div class="card" style="margin-bottom:0.75rem;">
-                        <strong>Apêndice B</strong> — Quadros analíticos e instrumentos metodológicos.
+                    <div>
+                        <div class="saped-badge status-amarelo" id="saped-badge">🟡 Alerta Preventivo</div>
+                        <p id="saped-desc" style="font-size:0.91rem; color:#334155; margin-bottom:0.65rem;">
+                            Sinais incipientes de erosão institucional. Recomenda-se ativação do observatório cívico e monitoramento reforçado do controle de constitucionalidade.
+                        </p>
+                        <p style="font-size:0.77rem; color:var(--text-muted);">
+                            <strong>Fórmula:</strong> IPI = Σ (wᵢ × Dᵢ), com Dᵢ ∈ [0,100] e Σwᵢ = 1. Simulação ilustrativa (Capítulos 9 e 10).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-panel">
+                <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.7rem;">Observatório SAPED — Protocolo de Resposta</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="card-tag tag-simulacao">Nível 1 · IPI ≥ 80</span>
+                        <h3>🟢 Estável</h3>
+                        <p>Instituições preservadas. Manter monitoramento preventivo e educação cívica contínua.</p>
                     </div>
                     <div class="card">
-                        <strong>Apêndice C</strong> — Padrões Históricos da Erosão no Brasil.
+                        <span class="card-tag tag-hipotese">Nível 2 · 60 ≤ IPI &lt; 80</span>
+                        <h3>🟡 Alerta Preventivo</h3>
+                        <p>Ativar observatório cívico, reforçar transparência e acompanhar uso de medidas provisórias e decretos.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag tag-normativa">Nível 3 · 40 ≤ IPI &lt; 60</span>
+                        <h3>🟠 Alerta Laranja</h3>
+                        <p>Mobilização de coalizões de defesa, controle judicial e articulação da sociedade civil.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag tag-demonstrado">Nível 4 · IPI &lt; 40</span>
+                        <h3>🔴 Alerta Vermelho</h3>
+                        <p>Risco crítico de captura institucional: resistência coordenada e, como último recurso, desobediência civil legítima (Capítulo 11).</p>
                     </div>
                 </div>
-            </div>
-
-            <div class="card" style="margin-top: 1.5rem; background: #f8fafc;">
-                <h3>Nota de Transparência e Preservação da Obra</h3>
-                <p>O Manual Executivo foi disponibilizado em repositórios e plataformas digitais para ampliar sua disseminação, consulta e preservação de uma versão identificável. A identificação bibliográfica e o DOI permitem referenciar o registro publicado e distinguir versões específicas. A existência desses registros não implica garantia de imutabilidade absoluta, disponibilidade ininterrupta ou preservação perpétua. Recomenda-se ao leitor baixar cópias locais dos arquivos sempre que possível.</p>
             </div>
         </section>
     </div>
 
-    <!-- BIBLIOTECA / SUMÁRIO -->
-    <section id="biblioteca">
-        <div class="section-label">BIBLIOTECA DIGITAL</div>
-        <h2 class="section-title">Sumário Interativo e Glossário</h2>
-        <p class="lead">Consulte a estrutura completa do livro e os conceitos fundamentais que atravessam a obra.</p>
+    <!-- =========================================================
+         VIEW 4: CAPÍTULO 9 (MONITORAMENTO E IPI - INTERATIVO)
+    ========================================================== -->
+    <div id="view-capitulo9" class="page-view">
+        <section>
+            <div class="section-label">CAPÍTULO 9 · MONITORAMENTO DA PRESERVAÇÃO INSTITUCIONAL</div>
+            <h2 class="section-title">Estrutura Metodológica do IPI e do SAPED</h2>
+            <p class="lead">
+                Este módulo digital sintetiza o Capítulo 9 da obra. O <strong>Índice de Preservação Institucional (IPI)</strong> é um instrumento heurístico e ilustrativo (Estatuto das Conclusões, Nível 5) destinado a monitorar a erosão democrática de forma multidimensional, não se limitando à ocorrência de eleições.
+            </p>
 
-        <div id="sumario-accordion">
-            <div class="accordion-item">
-                <button class="accordion-header" onclick="toggleAccordion(this)">Parte I — A Anatomia da Tirania Constitucional <span>+</span></button>
-                <div class="accordion-body">
-                    <ul class="chapter-list">
-                        <li><strong>Cap. 1:</strong> A Concentração do Poder — crise, polarização, líder, conquista majoritária e legitimidade de origem.</li>
-                        <li><strong>Cap. 2:</strong> A Constituição como Arma — emendas constitucionais, supressão de freios, Constituição formal vs. espírito constitucional.</li>
-                        <li><strong>Cap. 3:</strong> O Judiciário Capturado — captura gradual, domesticação dos tribunais e erosão da independência judicial.</li>
-                        <li><strong>Cap. 4:</strong> A Legalidade Autoritária — decretos, medidas provisórias, criminalização da oposição e controle da informação.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="accordion-item">
-                <button class="accordion-header" onclick="toggleAccordion(this)">Parte II — O Novo Institucionalismo como Pedra Angular <span>+</span></button>
-                <div class="accordion-body">
-                    <ul class="chapter-list">
-                        <li><strong>Cap. 5:</strong> A dupla dimensão da legitimidade democrática — origem e exercício.</li>
-                        <li><strong>Cap. 6:</strong> Instituições como Fiduciárias da Democracia — lealdade, cuidado, prudência e mandato limitado.</li>
-                        <li><strong>Cap. 7:</strong> A Não-Dominação Institucional — Pettit, Skinner, desenho para autonomia e cidadania ativa.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="accordion-item">
-                <button class="accordion-header" onclick="toggleAccordion(this)">Parte III — Diagnóstico e Resistência <span>+</span></button>
-                <div class="accordion-body">
-                    <ul class="chapter-list">
-                        <li><strong>Cap. 8:</strong> A Tríade Populista e a Nova Tirania — anti-institucionalismo, personalismo, majoritarianismo, desinformação e neurobots.</li>
-                        <li><strong>Cap. 9:</strong> Monitoramento da Preservação Institucional (IPI) — dimensões, pesos, fórmula e escala.</li>
-                        <li><strong>Cap. 10:</strong> Do Alerta à Resposta (SAPED e Observatório).</li>
-                        <li><strong>Cap. 11:</strong> A desobediência civil como último recurso — legitimidade, reversão parcial na Polônia e educação democrática.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="accordion-item">
-                <button class="accordion-header" onclick="toggleAccordion(this)">Parte IV — Propostas Normativas e Agenda de Pesquisa <span>+</span></button>
-                <div class="accordion-body">
-                    <ul class="chapter-list">
-                        <li><strong>Cap. 12:</strong> Blindagem Institucional — reforma do Judiciário, Legislativo e override limitado, participação cidadã, educação cívica.</li>
-                        <li><strong>Cap. 13:</strong> Controle Constitucional e Preservação — Cláusula Pétrea Invisível, dilema contramajoritário (Waldron, Tushnet).</li>
-                        <li><strong>Cap. 14:</strong> Preservação Institucional e Agenda de Pesquisa — QCA, Process-Tracing, Big Data, IPI-Global, IA e desinformação.</li>
-                        <li><strong>Conclusão:</strong> Governos Passam, Instituições Permanecem.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin:2rem 0 1rem;">Glossário de Autores e Conceitos</h3>
-        <div class="grid-3">
-            <div class="card">
-                <strong>Philip Pettit & Quentin Skinner</strong>
-                <p style="margin-top:0.35rem;">República e liberdade como não-dominação: ausência de submissão arbitrária ao poder de outro.</p>
-            </div>
-            <div class="card">
-                <strong>Jeremy Waldron & Mark Tushnet</strong>
-                <p style="margin-top:0.35rem;">Objeções ao controle judicial e custos institucionais do constitucionalismo forte.</p>
-            </div>
-            <div class="card">
-                <strong>Legalidade Autoritária</strong>
-                <p style="margin-top:0.35rem;">Uso de instrumentos formalmente legais para erosionar direitos, freios e pluralismo político.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SOBRE O AUTOR / POSFÁCIO -->
-    <div class="section-alt">
-        <section id="autor">
-            <div class="section-label">AUTOR E POSFÁCIO</div>
-            <h2 class="section-title">Sobre Erigutemberg Meneses</h2>
             <div class="grid-2">
                 <div class="card">
-                    <p><strong>Erigutemberg Meneses</strong> é autor da obra <em>A Tirania Constitucional: Como a legalidade pode enfraquecer a democracia</em> (1. ed. digital, Blumenau, 2026). A obra adota uma estratégia de disponibilização digital em ambientes complementares (GitHub Pages, Zenodo e Internet Archive), com foco em acessibilidade, rastreabilidade bibliográfica e preservação do conteúdo.</p>
-                    <p style="margin-top:0.75rem;"><strong>Ficha Técnica:</strong> Revisão, projeto gráfico, capa (IA com monitoramento do autor), formatação e direitos reservados © 2026 Erigutemberg Meneses.</p>
+                    <h3>9.3.1 Natureza e Finalidade</h3>
+                    <p>O IPI busca captar a <em>legitimidade de exercício</em> das instituições, complementando indicadores eleitorais de origem. Não substitui análise qualitativa (QCA, Process-Tracing) nem produz validação definitiva.</p>
                 </div>
                 <div class="card">
-                    <h3>Posfácio — Cinco questões para continuar a pesquisa</h3>
-                    <ol style="padding-left:1.2rem; font-size:0.9rem; color:#334155; line-height:1.8; margin-top:0.5rem;">
-                        <li>Como medir o esvaziamento material de cláusulas pétreas sem congelar a agenda democrática?</li>
-                        <li>Qual o papel da IA generativa e dos neurobots na nova arquitetura da desinformação?</li>
-                        <li>Em que condições a desobediência civil preserva, em vez de corroer, a Constituição?</li>
-                        <li>Como institucionalizar o IPI e o SAPED sem captura política dos indicadores?</li>
-                        <li>Quais coalizões sociais sustentam a reversão democrática em perspectiva comparada?</li>
-                    </ol>
+                    <h3>9.3.2 Cinco Dimensões Propostas</h3>
+                    <p><strong>D1:</strong> Independência Judicial · <strong>D2:</strong> Integridade Eleitoral · <strong>D3:</strong> Autonomia Legislativa · <strong>D4:</strong> Liberdade de Informação · <strong>D5:</strong> Vitalidade da Sociedade Civil.</p>
                 </div>
+            </div>
+
+            <div class="tool-panel" style="margin-top:1.5rem;">
+                <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Tabela de Pesos, Escala e Fórmula</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensão</th>
+                            <th>Peso (wᵢ)</th>
+                            <th>Indicadores Observáveis</th>
+                            <th>Risco de Erosão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>D1. Independência Judicial</strong></td>
+                            <td>25%</td>
+                            <td>Estabilidade de mandatos, respeito a decisões, ausência de pressão pública coordenada.</td>
+                            <td>Captura de tribunais, empacotamento (court-packing), descumprimento de decisões.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2. Integridade Eleitoral</strong></td>
+                            <td>25%</td>
+                            <td>Autonomia da Justiça Eleitoral, auditoria de urnas, igualdade de condições e financiamento.</td>
+                            <td>Manipulação de regras dentro da lei, assédio institucional a órgãos eleitorais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D3. Autonomia Legislativa</strong></td>
+                            <td>20%</td>
+                            <td>Equilíbrio entre poderes, uso regrado de MPs/decretos, independência parlamentar.</td>
+                            <td>Hiperpresidencialismo, coalizões subservientes, bypass legislativo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D4. Liberdade de Informação</strong></td>
+                            <td>15%</td>
+                            <td>Pluralismo midiático, proteção a jornalistas, transparência ativa, combate a neurobots.</td>
+                            <td>Arquitetura comunicacional estatal, censura judicial enviesada, desinformação massiva.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D5. Vitalidade da Sociedade Civil</strong></td>
+                            <td>15%</td>
+                            <td>Liberdade de associação, protesto pacífico, ONGs, sindicatos e academia.</td>
+                            <td>Criminalização da oposição, assédio judicial, restrição orçamentária seletiva.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.75rem;">
+                    <strong>Fórmula:</strong> IPI = Σ (wᵢ × Dᵢ), onde Dᵢ ∈ [0,100] e Σwᵢ = 1. Resultado agregado em escala 0–100.
+                </p>
+                <div style="margin-top:1.2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <button class="btn btn-gold btn-sm" onclick="navegar('ferramentas')">Abrir Calculadora Interativa do IPI</button>
+                    <button class="btn btn-outline-dark btn-sm" style="color:var(--navy-dark); background:#fff; border-color:var(--border);" onclick="baixarManual()">Imprimir / Salvar PDF</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 5: APÊNDICES A, B E C (CONTEÚDO COMPLETO INTERNO)
+    ========================================================== -->
+    <div id="view-apendices" class="page-view">
+        <section>
+            <div class="section-label">APÊNDICES METODOLÓGICOS E HISTÓRICOS</div>
+            <h2 class="section-title">Apêndices A, B e C</h2>
+            <p class="lead">Os apêndices da obra foram integrados diretamente a este complemento digital, eliminando links quebrados e permitindo consulta imediata.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="abrirAba(event, 'ap-a')">Apêndice A — Núcleo Essencial</button>
+                <button class="tab-btn" onclick="abrirAba(event, 'ap-b')">Apêndice B — Modelos e Protocolos</button>
+                <button class="tab-btn" onclick="abrirAba(event, 'ap-c')">Apêndice C — Erosão no Brasil</button>
+            </div>
+
+            <!-- APÊNDICE A -->
+            <div id="ap-a" class="tab-content active">
+                <div class="tool-panel">
+                    <span class="card-tag tag-normativa">Apêndice A · p. 285</span>
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); font-size:1.4rem; margin-bottom:0.6rem;">Modelos de Proteção do Núcleo Essencial</h3>
+                    <p style="font-size:0.92rem; color:#334155; margin-bottom:1rem;">
+                        Comparação entre arquiteturas constitucionais de defesa do núcleo democrático contra emendas e leis de esvaziamento material:
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Mecanismo Principal</th>
+                                <th>Vantagem</th>
+                                <th>Risco / Limite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cláusulas Pétreas Expressas (Brasil, art. 60, §4º)</strong></td>
+                                <td>Vedação textual de abolição de direitos, separação de poderes e forma federativa.</td>
+                                <td>Previsibilidade formal e rigidez mínima.</td>
+                                <td>Esvaziamento material por emendas formalmente válidas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ewigkeitsklausel (Alemanha, art. 79, §3º)</strong></td>
+                                <td>Intangibilidade da dignidade humana, federalismo e Estado de Direito.</td>
+                                <td>Proteção axiológica forte e jurisprudência constitucional consolidada.</td>
+                                <td>Depende de tribunal constitucional independente.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Basic Structure Doctrine (Índia)</strong></td>
+                                <td>Limitação judicial implícita ao poder de emenda.</td>
+                                <td>Protege a Constituição contra autorrevisão destrutiva.</td>
+                                <td>Contramajoritarismo e discricionariedade judicial.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cláusula Pétrea Invisível (Proposta da obra)</strong></td>
+                                <td>Bloqueio de emendas/reformas que esvaziem materialmente o núcleo democrático, mesmo sem violação literal.</td>
+                                <td>Responde ao esvaziamento material e à legalidade autoritária.</td>
+                                <td>Requer critérios públicos, controláveis e não congeladores.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- APÊNDICE B -->
+            <div id="ap-b" class="tab-content">
+                <div class="tool-panel">
+                    <span class="card-tag tag-hipotese">Apêndice B · p. 289</span>
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); font-size:1.4rem; margin-bottom:0.6rem;">Quadros Analíticos, Operacionalização e Protocolos Metodológicos</h3>
+                    <p style="font-size:0.92rem; color:#334155; margin-bottom:1rem;">
+                        Instrumentos de codificação para QCA (<em>Qualitative Comparative Analysis</em>), Process-Tracing e coleta de dados empíricos:
+                    </p>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>1. Matriz QCA (Condições Necessárias)</h3>
+                            <p>Condições: (a) erosão judicial; (b) controle informacional; (c) bypass legislativo; (d) fragmentação opositora. Resultado: captura institucional ou reversão democrática.</p>
+                        </div>
+                        <div class="card">
+                            <h3>2. Process-Tracing (Mecanismos)</h3>
+                            <p>Rastreamento causal: crise econômica → polarização → coalizão dominante → uso de legalidade autoritária → alerta SAPED.</p>
+                        </div>
+                        <div class="card">
+                            <h3>3. Codificação do Estatuto das Conclusões</h3>
+                            <p>Etiquetas: [RD] Resultado Demonstrado · [IA] Interpretação do Autor · [HP] Hipótese · [PN] Proposta Normativa · [SI] Simulação Ilustrativa.</p>
+                        </div>
+                        <div class="card">
+                            <h3>4. Ficha IPI-Global</h3>
+                            <p>Coleta de 5 dimensões ponderadas, registro de fontes primárias (diários oficiais, decisões judiciais, relatórios de liberdade de imprensa) e histórico de séries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APÊNDICE C -->
+            <div id="ap-c" class="tab-content">
+                <div class="tool-panel">
+                    <span class="card-tag tag-demonstrado">Apêndice C · p. 292</span>
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); font-size:1.4rem; margin-bottom:0.6rem;">Padrões Históricos da Erosão no Brasil</h3>
+                    <p style="font-size:0.92rem; color:#334155; margin-bottom:1rem;">
+                        Síntese dos padrões recorrentes de tensão institucional e legalidade autoritária na história constitucional brasileira:
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Período</th>
+                                <th>Evento / Contexto</th>
+                                <th>Padrão de Erosão</th>
+                                <th>Mecanismo Formal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1937–1945</strong></td>
+                                <td>Estado Novo</td>
+                                <td>Fechamento do Congresso, censura (DIP), concentração de poder.</td>
+                                <td>Golpe e Constituição outorgada de 1937.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1964–1985</strong></td>
+                                <td>Regime Militar</td>
+                                <td>Atos Institucionais, cassação de mandatos, controle do Judiciário.</td>
+                                <td>AI-1 a AI-5, Atos Complementares, censura prévia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2016–2022</strong></td>
+                                <td>Crise política e polarização</td>
+                                <td>Pressão sobre instituições, desinformação, questionamento de urnas e uso intensivo de MPs/decretos.</td>
+                                <td>Legalidade autoritária difusa, ataque retórico a freios institucionais.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2023–2026</strong></td>
+                                <td>Resiliência e reversão parcial</td>
+                                <td>Reafirmação do Judiciário e do sistema eleitoral, regulação de desinformação e neurobots.</td>
+                                <td>Controle de constitucionalidade e resposta institucional coordenada.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.75rem;">
+                        <em>Nota metodológica:</em> Padrões históricos são utilizados como aplicação ilustrativa e hipótese comparativa, não como determinismo histórico.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 6: BIBLIOTECA / SUMÁRIO INTERATIVO
+    ========================================================== -->
+    <div id="view-biblioteca" class="page-view">
+        <section>
+            <div class="section-label">BIBLIOTECA DIGITAL</div>
+            <h2 class="section-title">Sumário Interativo e Glossário</h2>
+            <p class="lead">Estrutura completa da obra e conceitos fundamentais.</p>
+
+            <div id="sumario-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">Parte I — A Anatomia da Tirania Constitucional <span>+</span></button>
+                    <div class="accordion-body">
+                        <ul class="chapter-list">
+                            <li><strong>Cap. 1:</strong> A Concentração do Poder.</li>
+                            <li><strong>Cap. 2:</strong> A Constituição como Arma.</li>
+                            <li><strong>Cap. 3:</strong> O Judiciário Capturado.</li>
+                            <li><strong>Cap. 4:</strong> A Legalidade Autoritária.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">Parte II — O Novo Institucionalismo como Pedra Angular <span>+</span></button>
+                    <div class="accordion-body">
+                        <ul class="chapter-list">
+                            <li><strong>Cap. 5:</strong> A dupla dimensão da legitimidade democrática.</li>
+                            <li><strong>Cap. 6:</strong> Instituições como Fiduciárias da Democracia.</li>
+                            <li><strong>Cap. 7:</strong> A Não-Dominação Institucional.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">Parte III — Diagnóstico e Resistência <span>+</span></button>
+                    <div class="accordion-body">
+                        <ul class="chapter-list">
+                            <li><strong>Cap. 8:</strong> A Tríade Populista e a Nova Tirania.</li>
+                            <li><strong>Cap. 9:</strong> Monitoramento da Preservação Institucional (IPI) — <a onclick="navegar('capitulo9')" style="color:var(--navy); font-weight:600; cursor:pointer; text-decoration:underline;">abrir módulo</a>.</li>
+                            <li><strong>Cap. 10:</strong> Do Alerta à Resposta (SAPED e Observatório) — <a onclick="navegar('ferramentas')" style="color:var(--navy); font-weight:600; cursor:pointer; text-decoration:underline;">abrir painel</a>.</li>
+                            <li><strong>Cap. 11:</strong> A desobediência civil como último recurso.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">Parte IV — Propostas Normativas e Agenda de Pesquisa <span>+</span></button>
+                    <div class="accordion-body">
+                        <ul class="chapter-list">
+                            <li><strong>Cap. 12:</strong> Blindagem Institucional.</li>
+                            <li><strong>Cap. 13:</strong> Controle Constitucional e Preservação.</li>
+                            <li><strong>Cap. 14:</strong> Preservação Institucional e Agenda de Pesquisa.</li>
+                            <li><strong>Conclusão:</strong> Governos Passam, Instituições Permanecem.</li>
+                            <li><strong>Apêndices A, B e C</strong> — <a onclick="navegar('apendices')" style="color:var(--navy); font-weight:600; cursor:pointer; text-decoration:underline;">abrir apêndices</a>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 7: MATERIAIS E PRESERVAÇÃO DIGITAL
+    ========================================================== -->
+    <div id="view-materiais" class="page-view">
+        <section>
+            <div class="section-label">ECOSSISTEMA DIGITAL E PRESERVAÇÃO</div>
+            <h2 class="section-title">Materiais Complementares</h2>
+            <p class="lead">Todos os módulos internos funcionam diretamente neste site. Os registros externos de preservação acadêmica permanecem disponíveis abaixo.</p>
+
+            <div class="grid-2">
+                <div>
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Módulos Internos (Sempre Disponíveis)</h3>
+                    <ul class="link-list">
+                        <li><button class="link-btn" onclick="navegar('ferramentas')"><span>📊 Vitrine IPI & SAPED (Interativo)</span><span class="link-arrow">→</span></button></li>
+                        <li><button class="link-btn" onclick="navegar('capitulo9')"><span>📖 Capítulo 9 — Monitoramento e IPI</span><span class="link-arrow">→</span></button></li>
+                        <li><button class="link-btn" onclick="navegar('apendices')"><span>📎 Apêndice A — Núcleo Essencial</span><span class="link-arrow">→</span></button></li>
+                        <li><button class="link-btn" onclick="navegar('apendices')"><span>📎 Apêndice B — Modelos e Protocolos</span><span class="link-arrow">→</span></button></li>
+                        <li><button class="link-btn" onclick="navegar('apendices')"><span>📎 Apêndice C — Padrões Históricos no Brasil</span><span class="link-arrow">→</span></button></li>
+                        <li><button class="link-btn" onclick="baixarManual()"><span>📄 Baixar / Imprimir Manual Executivo (PDF)</span><span class="link-arrow">↓</span></button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--navy-dark); margin-bottom:0.75rem;">Registros Externos de Preservação</h3>
+                    <ul class="link-list">
+                        <li><a href="https://doi.org/10.5281/zenodo.23648281" target="_blank" rel="noopener"><span>📚 Zenodo — Registro Acadêmico com DOI</span><span class="link-arrow">↗</span></a></li>
+                        <li><a href="https://web.archive.org/web/20261025181742/https://erigutembergmeneses-jpg.github.io/tirania-constitucional-manual-/" target="_blank" rel="noopener"><span>🕰️ Internet Archive — Snapshot Histórico</span><span class="link-arrow">↗</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:1.6rem; background:#f8fafc;">
+                <h3>Nota de Transparência e Preservação da Obra</h3>
+                <p>O Manual Executivo foi disponibilizado em repositórios e plataformas digitais para ampliar sua disseminação, consulta e preservação de uma versão identificável. A identificação bibliográfica e o DOI permitem referenciar o registro publicado e distinguir versões específicas. A existência desses registros não implica garantia de imutabilidade absoluta, disponibilidade ininterrupta ou preservação perpétua.</p>
             </div>
         </section>
     </div>
@@ -1035,21 +938,21 @@
             <div>
                 <h4>A Tirania Constitucional</h4>
                 <p>Manual Executivo e Resumo Acadêmico · 1ª Edição Digital · Blumenau, 2026.</p>
-                <p style="margin-top:0.5rem;">ISBN 978-XX-XXXX-XXXX-X (registro em atualização).</p>
+                <p style="margin-top:0.5rem;">Autor: Erigutemberg Meneses.</p>
             </div>
             <div>
-                <h4>Links Rápidos</h4>
-                <p><a href="#a-obra" style="color:#cbd5e1;">Sobre a Obra</a></p>
-                <p><a href="#ferramentas" style="color:#cbd5e1;">IPI e SAPED</a></p>
-                <p><a href="#materiais" style="color:#cbd5e1;">Materiais e DOI</a></p>
+                <h4>Navegação Interna</h4>
+                <p><a onclick="navegar('ferramentas')" style="color:#cbd5e1; cursor:pointer;">Vitrine IPI & SAPED</a></p>
+                <p><a onclick="navegar('capitulo9')" style="color:#cbd5e1; cursor:pointer;">Capítulo 9</a></p>
+                <p><a onclick="navegar('apendices')" style="color:#cbd5e1; cursor:pointer;">Apêndices A, B e C</a></p>
             </div>
             <div>
                 <h4>Preservação Digital</h4>
-                <p>Depósito acadêmico no Zenodo (DOI: 10.5281/zenodo.23648281) e snapshot no Internet Archive.</p>
+                <p>DOI Zenodo: 10.5281/zenodo.23648281 · Snapshot no Internet Archive.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            © 2026 Erigutemberg Meneses. Todos os direitos reservados. Simulações IPI/SAPED de caráter ilustrativo.
+            © 2026 Erigutemberg Meneses. Todos os direitos reservados. IPI e SAPED são simulações ilustrativas.
         </div>
     </footer>
 
@@ -1064,9 +967,58 @@
     </div>
 
     <script>
-        // 1. FALLBACK DE ÁUDIO POR SÍNTESE DE VOZ
+        // 1. ROTEADOR INTERNO (ZERO 404)
+        const titulosViews = {
+            inicio: 'A Obra (Visão Geral)',
+            modelo: 'Modelo Teórico',
+            ferramentas: 'Vitrine IPI & SAPED',
+            capitulo9: 'Capítulo 9 — Monitoramento e IPI',
+            apendices: 'Apêndices A, B e C',
+            biblioteca: 'Biblioteca e Sumário',
+            materiais: 'Materiais Complementares'
+        };
+
+        function navegar(viewId) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            // Atualizar breadcrumb
+            const bc = document.getElementById('breadcrumb-atual');
+            if (bc) bc.innerHTML = 'Você está em: <strong>' + (titulosViews[viewId] || viewId) + '</strong>';
+
+            // Atualizar nav ativa
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('data-view') === viewId);
+            });
+
+            // Fechar menu mobile
+            document.querySelector('.nav-links')?.classList.remove('open');
+
+            // Atualizar hash sem causar 404
+            history.replaceState(null, '', '#' + viewId);
+
+            // Rolar para o topo suave
+            window.scrollTo({ top: 320, behavior: 'smooth' });
+
+            // Se for ferramentas, recalcular
+            if (viewId === 'ferramentas') calcularIPI();
+        }
+
+        // Suporte a carregamento por hash inicial
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById('view-' + hash)) {
+                navegar(hash);
+            } else {
+                calcularIPI();
+            }
+            const primeiro = document.querySelector('.accordion-header');
+            if (primeiro) toggleAccordion(primeiro);
+        });
+
+        // 2. ÁUDIO / VOZ
         function falarMensagemAutor() {
-            const audio = document.getElementById('author-audio');
             const texto = "Bem-vindo à obra A Tirania Constitucional. A vitória eleitoral não constitui autorização para o arbítrio. Nenhuma maioria é senhora da Constituição. Este complemento digital reúne o manual executivo, o modelo teórico e as ferramentas IPI e SAPED para monitorar a preservação institucional democrática.";
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
@@ -1075,11 +1027,25 @@
                 utt.rate = 0.98;
                 window.speechSynthesis.speak(utt);
             } else {
-                alert("Seu navegador não suporta síntese de voz. Adicione o arquivo mensagem-autor.mp3 na raiz do repositório.");
+                alert("Seu navegador não suporta síntese de voz.");
             }
         }
 
-        // 2. CITAÇÕES ABNT / APA
+        // 3. DOWNLOAD / IMPRESSÃO DO MANUAL
+        function baixarManual() {
+            // Tenta baixar o arquivo se ele existir; caso contrário, abre janela de impressão para salvar em PDF
+            fetch('manual-executivo.pdf', { method: 'HEAD' })
+                .then(res => {
+                    if (res.ok) {
+                        window.location.href = 'manual-executivo.pdf';
+                    } else {
+                        window.print();
+                    }
+                })
+                .catch(() => window.print());
+        }
+
+        // 4. CITAÇÕES
         const citacoes = {
             abnt: `MENESES, Erigutemberg. A tirania constitucional: como a legalidade pode enfraquecer a democracia. 1. ed. digital. Blumenau: Edição do autor, 2026. DOI: 10.5281/zenodo.23648281.`,
             apa: `Meneses, E. (2026). A tirania constitucional: Como a legalidade pode enfraquecer a democracia (1. ed. digital). Edição do autor. https://doi.org/10.5281/zenodo.23648281`
@@ -1104,28 +1070,28 @@
             if (e.target === this) fecharModal();
         });
 
-        // 3. CALCULADORA IPI E SAPED
+        // 5. IPI E SAPED
         const pesos = { dim1: 0.25, dim2: 0.25, dim3: 0.20, dim4: 0.15, dim5: 0.15 };
-
         function calcularIPI() {
-            const d1 = parseFloat(document.getElementById('dim1').value) || 0;
-            const d2 = parseFloat(document.getElementById('dim2').value) || 0;
-            const d3 = parseFloat(document.getElementById('dim3').value) || 0;
-            const d4 = parseFloat(document.getElementById('dim4').value) || 0;
-            const d5 = parseFloat(document.getElementById('dim5').value) || 0;
+            const d1 = parseFloat(document.getElementById('dim1')?.value ?? 70);
+            const d2 = parseFloat(document.getElementById('dim2')?.value ?? 70);
+            const d3 = parseFloat(document.getElementById('dim3')?.value ?? 65);
+            const d4 = parseFloat(document.getElementById('dim4')?.value ?? 65);
+            const d5 = parseFloat(document.getElementById('dim5')?.value ?? 70);
 
-            document.getElementById('val-dim1').textContent = d1;
-            document.getElementById('val-dim2').textContent = d2;
-            document.getElementById('val-dim3').textContent = d3;
-            document.getElementById('val-dim4').textContent = d4;
-            document.getElementById('val-dim5').textContent = d5;
+            ['dim1','dim2','dim3','dim4','dim5'].forEach((k, i) => {
+                const el = document.getElementById('val-' + k);
+                if (el) el.textContent = [d1,d2,d3,d4,d5][i];
+            });
 
-            const ipi = d1 * pesos.dim1 + d2 * pesos.dim2 + d3 * pesos.dim3 + d4 * pesos.dim4 + d5 * pesos.dim5;
-            document.getElementById('ipi-score').textContent = ipi.toFixed(1);
+            const ipi = d1*pesos.dim1 + d2*pesos.dim2 + d3*pesos.dim3 + d4*pesos.dim4 + d5*pesos.dim5;
+            const scoreEl = document.getElementById('ipi-score');
+            if (scoreEl) scoreEl.textContent = ipi.toFixed(1);
 
             const badge = document.getElementById('saped-badge');
             const desc = document.getElementById('saped-desc');
             const circle = document.getElementById('score-circle');
+            if (!badge || !desc || !circle) return;
 
             if (ipi >= 80) {
                 badge.className = 'saped-badge status-verde';
@@ -1145,11 +1111,10 @@
             } else {
                 badge.className = 'saped-badge status-vermelho';
                 badge.textContent = '🔴 Alerta Vermelho — Risco Crítico de Captura';
-                desc.textContent = 'Risco crítico de captura institucional. Cenário de excepcionalidade democrática: avaliar controle constitucional, resistência institucional coordenada e, como último recurso, desobediência civil legítima.';
+                desc.textContent = 'Risco crítico de captura institucional. Avaliar controle constitucional, resistência institucional coordenada e, como último recurso, desobediência civil legítima.';
                 circle.style.borderColor = 'var(--red)';
             }
         }
-
         function aplicarPreset(d1, d2, d3, d4, d5) {
             document.getElementById('dim1').value = d1;
             document.getElementById('dim2').value = d2;
@@ -1159,35 +1124,22 @@
             calcularIPI();
         }
 
-        // 4. ABAS DE ESTUDOS COMPARADOS
+        // 6. ABAS
         function abrirAba(evt, id) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            evt.currentTarget.classList.add('active');
+            const container = evt.target.closest('section') || document;
+            container.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(id)?.classList.add('active');
+            evt.target.classList.add('active');
         }
 
-        // 5. ACORDEÃO DO SUMÁRIO
+        // 7. ACORDEÃO
         function toggleAccordion(btn) {
             const body = btn.nextElementSibling;
             const span = btn.querySelector('span');
             const isOpen = body.classList.toggle('open');
             span.textContent = isOpen ? '−' : '+';
         }
-
-        // 6. INICIALIZAÇÃO
-        document.addEventListener('DOMContentLoaded', () => {
-            calcularIPI();
-            // Abrir primeiro item do sumário por padrão
-            const primeiro = document.querySelector('.accordion-header');
-            if (primeiro) toggleAccordion(primeiro);
-
-            // Verificar se o áudio oficial existe; se não, ajustar aviso
-            const audio = document.getElementById('author-audio');
-            audio.addEventListener('error', () => {
-                audio.style.opacity = '0.6';
-            });
-        });
     </script>
 </body>
 </html>
